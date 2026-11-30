@@ -64,11 +64,12 @@ The app creates its own plans from standard Windows ones and leaves your existin
 | **Live sensors** | CPU and GPU temperature, both fans, power, clocks, load, RAM, VRAM, commit and page file. Total power is measured on battery and estimated on the charger (hover to see the breakdown). |
 | **Thermal guard** | Turns Cooler Boost on when the CPU or GPU runs hot and off when it cools. |
 | **Auto-switch** | Changes mode when you plug in or unplug the charger. A mode you pick yourself stays until the next plug or unplug. |
-| **Mode picker** | Ctrl+Alt+F7 shows an on-screen bar that steps through the modes. |
+| **Mode picker** | Hold Ctrl+Alt and tap F7: an on-screen bar steps through the modes, and the one you stop on is applied when you let go. MSI keyboards that send their own code for that key (GF66) are handled too. |
+| **Quick response** | Sensors refresh about twice a second while the window is open, and Cooler Boost switched from the keyboard shows almost at once. |
 | **Refresh rate** | Follow the mode, leave it unchanged, or pin one rate. External monitors are not touched. |
 | **RAM / CPU cleaner** | Ctrl+Alt+R, optional auto-clean at a threshold, warnings when a program keeps growing in memory, and your own exclusion list. |
 | **Revert** | Ctrl+Alt+0 puts the settings back to how they were before the app changed them. |
-| **Updates** | An Update button appears in the window; the app downloads the installer, checks its SHA-256, installs it and restarts. Settings are kept. |
+| **Updates** | One Update button: the app downloads the installer, checks its SHA-256, installs it, restarts and removes the download. Settings are kept. |
 | **Other MSI laptops** | **Set up this laptop** learns your model's controller map by watching MSI Center, writing nothing it has not seen MSI change. |
 
 ## Requirements
