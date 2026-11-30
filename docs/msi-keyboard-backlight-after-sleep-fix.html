@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSI keyboard backlight on after sleep, Fn+F8 not working: fix</title>
+<meta name="description" content="MSI keyboard light turns on after sleep or hibernate and Fn+F8 stops responding? The cause found on a Katana GF66, a manual fix and a free app.">
+<link rel="canonical" href="https://h21-x.github.io/msi-power-control/msi-keyboard-backlight-after-sleep-fix.html">
+<link rel="icon" href="icon.png">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MSI Power Control">
+<meta property="og:title" content="MSI keyboard backlight on after sleep, Fn+F8 not working: fix">
+<meta property="og:description" content="MSI keyboard light turns on after sleep or hibernate and Fn+F8 stops responding? The cause found on a Katana GF66, a manual fix and a free app.">
+<meta property="og:url" content="https://h21-x.github.io/msi-power-control/msi-keyboard-backlight-after-sleep-fix.html">
+<meta property="og:image" content="https://h21-x.github.io/msi-power-control/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my MSI keyboard backlight turn on by itself after sleep or hibernate?", "acceptedAnswer": {"@type": "Answer", "text": "On the tested laptop (Katana GF66 12UCOK), MSI's keyboard light program LEDKeeper2 could crash while Windows woke up. The light then stayed on and Fn+F8 did nothing until a restart. Other models may have a different cause."}}, {"@type": "Question", "name": "How do I get Fn+F8 working again without rebooting?", "acceptedAnswer": {"@type": "Answer", "text": "Restart MSI's keyboard light program and the Mystic Light service. MSI Power Control does this with its Fix Fn keys button (Ctrl+Alt+K)."}}, {"@type": "Question", "name": "Fn+F8 cycles through colours instead of switching off. Is that a fault?", "acceptedAnswer": {"@type": "Answer", "text": "No. On RGB models the key can step through colours, with an off step in the cycle."}}, {"@type": "Question", "name": "Do I need to remove MSI Center?", "acceptedAnswer": {"@type": "Answer", "text": "No. MSI Power Control uses MSI Center's driver, so keep it installed."}}]}</script>
+<style>
+:root{--bg:#0d0f14;--card:#151922;--line:#262b36;--fg:#e8eaf0;--mut:#8b90a0;--red:#ff5a4d;--green:#3ecf8e;--blue:#4f8cff;--amber:#f5b84a;--violet:#b06bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left,0px)) 56px}
+img{max-width:100%;height:auto;display:block}
+.banner{border-radius:12px;border:1px solid var(--line)}
+h1{font-size:2rem;margin:28px 0 6px}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 22px}
+.cta{display:inline-block;background:linear-gradient(135deg,var(--red),var(--violet));color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px}
+.cta:hover{filter:brightness(1.1)}
+.sub{color:var(--mut);font-size:.9rem;margin-top:10px}
+h2{font-size:1.2rem;margin:40px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card b{display:block;margin-bottom:2px}
+.card span{color:var(--mut);font-size:.92rem}
+.shot{border-radius:10px;border:1px solid var(--line);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.chip{border:1.5px solid;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:600}
+footer{margin-top:44px;color:var(--mut);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--blue)}
+h3{font-size:1.02rem;margin:20px 0 4px}
+p,li{max-width:72ch}
+a{color:var(--blue)}
+a.cta{color:#fff}
+code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>MSI keyboard backlight turns on after sleep or hibernate, Fn+F8 not working</h1>
+<p class="lead">The symptom: you wake the laptop, the keyboard light is on although you had switched it off, and the backlight key no longer responds.</p>
+<a class="cta" href="https://github.com/h21-x/msi-power-control/releases/latest">Download MSI Power Control (free)</a>
+<div class="sub">Windows 10 / 11, MSI Center installed.</div>
+
+<h2>What was found</h2>
+<p>On an MSI Katana GF66 12UCOK, MSI's own log <code>MSI Center\Log\MysticLight_Test\MysticLight.txt</code> showed the keyboard light program <code>LEDKeeper2</code> failing on bad wake-ups:</p>
+<p><code>PBT_APMRESUMEAUTOMATIC ex: ThreadStateException: Thread has not been started</code></p>
+<p>Healthy wake-ups logged <code>ResumeFromSuspend FINISH</code>. If your log shows the same error, you likely have the same problem.</p>
+
+<h2>Try it by hand</h2>
+<ol>
+<li>Open Task Manager, Details tab, and end <code>LEDKeeper2.exe</code>.</li>
+<li>Open Services and restart <b>Mystic_Light_Service</b>.</li>
+<li>Wait about 20 seconds, then press Fn+F8.</li>
+</ol>
+
+<h2>Let the app do it</h2>
+<ul>
+<li><b>Restore light after wake</b> (on by default): about 20 seconds after waking, it sets the light back to the level from before the sleep and restarts the program.</li>
+<li><b>Fix Fn keys</b> (Ctrl+Alt+K): restarts MSI's hotkey services and keyboard light program, and resyncs the mute light.</li>
+<li><b>Keep Fn+F8 working</b>: restarts or re-enables the backlight key services if something stopped them.</li>
+</ul>
+<p>The automatic repair after wake is new and has not yet been confirmed across many real sleep cycles or on other models. <a href="https://github.com/h21-x/msi-power-control/issues">Tell us whether it works on yours.</a></p>
+
+<h2>Questions</h2>
+<h3>Why does my MSI keyboard backlight turn on by itself after sleep or hibernate?</h3>
+<p>On the tested laptop (Katana GF66 12UCOK), MSI's keyboard light program LEDKeeper2 could crash while Windows woke up. The light then stayed on and Fn+F8 did nothing until a restart. Other models may have a different cause.</p>
+<h3>How do I get Fn+F8 working again without rebooting?</h3>
+<p>Restart MSI's keyboard light program and the Mystic Light service. MSI Power Control does this with its Fix Fn keys button (Ctrl+Alt+K).</p>
+<h3>Fn+F8 cycles through colours instead of switching off. Is that a fault?</h3>
+<p>No. On RGB models the key can step through colours, with an off step in the cycle.</p>
+<h3>Do I need to remove MSI Center?</h3>
+<p>No. MSI Power Control uses MSI Center's driver, so keep it installed.</p>
+
+<footer>
+by H21x. Free to use and to share unmodified; the source code is not published; provided as is, without warranty.
+Not affiliated with, endorsed by or sponsored by MSI (Micro-Star International). MSI, MSI Center, Mystic Light and Katana are trademarks of their respective owners.
+<br><a href="./">Home</a> &middot; <a href="msi-keyboard-backlight-after-sleep-fix.html">MSI keyboard backlight and Fn key fix</a> &middot; <a href="https://github.com/h21-x/msi-power-control">GitHub</a> &middot; <a href="https://github.com/h21-x/msi-power-control/issues">Report an issue</a>
+</footer>
+</main>
+</body>
+</html>

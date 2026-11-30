@@ -1,57 +1,108 @@
-# MSI Power Control
+# MSI Power Control: power modes, fan boost and MSI Center fixes for MSI laptops
 
 ![MSI Power Control](docs/banner.png)
 
-A Windows app for MSI laptops that combines Windows and MSI settings to give a seamless experience managing power modes. One click switches the Windows power plan, MSI performance mode, fans and refresh rate together.
+A free Windows 10 / 11 app for **MSI laptops**. One click switches the **Windows power plan, MSI performance mode, fans and screen refresh rate** together, with Cooler Boost, GPU overclock, battery charge limit and live sensors in the same window.
 
-Also included: GPU overclocking, Cooler Boost, battery charge limit, live sensors and a RAM/CPU cleaner.
+**Bonus:** it also deals with common MSI Center annoyances: the **keyboard backlight turning on by itself after sleep or hibernate**, **Fn+F8 and other Fn keys not working**, and power modes changing on their own.
 
-Built and verified on the **MSI Katana GF66 12UCOK**. Other MSI laptops are supported through the built-in **Set up this laptop** learner.
+### [Download the latest installer](https://github.com/h21-x/msi-power-control/releases/latest)
 
-![MSI Power Control main window](docs/screenshot.png)
+Under **Assets**, get `MSIPowerControl-Setup-<version>.exe` (about 33 MB). No Python or .NET needed. [Web page](https://h21-x.github.io/msi-power-control/) | [Keyboard backlight and Fn key fix guide](https://h21-x.github.io/msi-power-control/msi-keyboard-backlight-after-sleep-fix.html)
 
-The same window under full load, with the gauges colour-coded and the thermal warning showing:
+![MSI Power Control main window: five power modes, Cooler Boost, GPU overclock, charge limit and live sensor gauges](docs/screenshot.png)
 
-![MSI Power Control under load](docs/screenshot-under-load.png)
+## Bonus: fixes for MSI keyboard backlight, Fn key and MSI Center problems
 
-## Download
+| Problem | What the app does |
+|---|---|
+| **Keyboard backlight turns on by itself after sleep or hibernate, and Fn+F8 stops responding** | About 20 seconds after wake it puts the light back to the level it had before the sleep (off stays off) and restarts MSI's keyboard light program. Switch: **Restore light after wake** (on by default). |
+| **Fn+F8 changes nothing** because the Mystic Light services were stopped or disabled | **Keep Fn+F8 working** keeps the services behind the key running and re-enables them if something disabled them. |
+| **Fn keys, brightness keys, keyboard backlight or the mute light stop reacting** | **Fix Fn keys** (Ctrl+Alt+K) restarts MSI's hotkey services and keyboard light program and resyncs the mute light. No reboot, and your power mode stays as it is. |
+| **Power plan or MSI mode changes by itself** | **Keep my mode** puts your chosen mode back within a few seconds, and tells you when another program keeps undoing it. |
+| **MSI's Fn+F7 overlay only changes MSI's side** | **Follow Fn+F7** applies the matching full mode, Windows plan included (new; reports welcome). |
 
-**[Download the latest MSIPowerControl.exe](https://github.com/h21-x/msi-power-control/releases/latest)** (Assets, then `MSIPowerControl.exe`).
+**About the wake fix:** on the test laptop, MSI's own Mystic Light log showed `LEDKeeper2` throwing `PBT_APMRESUMEAUTOMATIC ex: ThreadStateException: Thread has not been started` on bad wake-ups. Restarting that program brings the light and key back. The automatic repair after wake is new (since 1.6.1) and has not yet been confirmed across enough real sleep cycles: please [report whether it works on your model](https://github.com/h21-x/msi-power-control/issues). All of these were developed on the Katana GF66 12UCOK only.
 
-- No Python, .NET or installer needed: it is a single portable `.exe`. Run it; Windows asks for administrator rights because MSI's driver needs them.
-- Needs **MSI Center** installed (it provides the driver this app talks to). The app checks everything at startup and tells you what is missing.
-- The exe is not code-signed, so Windows SmartScreen may warn on first run ("More info", then "Run anyway"). Verify the download first:
-  `certutil -hashfile MSIPowerControl.exe SHA256` and compare with `SHA256SUMS.txt` in the same release.
+## Five one-click power modes
 
-## What it does
+| Mode | Windows power plan | MSI mode | Also |
+|---|---|---|---|
+| **Highest Performance** (Ctrl+Alt+1) | MSI Power Control Max Performance | Extreme | Highest screen refresh rate |
+| **Game** (Ctrl+Alt+2) | MSI Power Control Max Performance | Extreme | Cooler Boost, GPU overclock +150 core / +150 VRAM, optional clean |
+| **Balanced** (Ctrl+Alt+3) | Windows Balanced | Balanced | Highest screen refresh rate |
+| **Quiet** (Ctrl+Alt+4) | MSI Power Control Quiet | Balanced | Low screen refresh rate |
+| **Power Saving** (Ctrl+Alt+5) | MSI Power Control Power Saver | Super Battery | Low screen refresh rate, Battery Saver |
+
+### What is inside the power plans
+
+The app creates its own plans from standard Windows ones and leaves your existing plans alone.
+
+| Setting (plugged in / on battery) | Max Performance | Quiet | Power Saver |
+|---|---|---|---|
+| Maximum CPU state | 100 % | 70 % / 60 % | 50 % / 40 % |
+| Minimum CPU state | 100 % | 5 % | 5 % |
+| CPU turbo boost | Aggressive | Off | Off |
+| Cooling policy | Active | Passive | Passive |
+| Core parking | Off (all cores awake) | Windows default | At most 25 % of cores |
+| PCIe and Wi-Fi power saving | Off | Windows default | Maximum |
+| Screen off after | 15 min / 10 min | Windows default | 2 min / 1 min |
+| Sleep after | Never | Never | Never (hibernate never too) |
+
+- **Max Performance** is built on Windows' Ultimate Performance plan and merges the settings of the *ChrisTitus - Ultimate Power Plan* and *Bitsum Highest Performance*, tuned further.
+- **Power Saver** also uses the most efficient processor preference, ramps the CPU up only under heavy load, and dims the screen to 70 % through Battery Saver (your brightness comes back when you leave the mode). Windows may keep Battery Saver off while plugged in; the app says so.
+- Settings your CPU or Windows build does not have are skipped.
+- What happens when you close the lid is never changed.
+
+## Everything else
 
 | | |
 |---|---|
-| **5 one-click modes** | Highest Performance, Game, Balanced, Quiet, Power Saving: each sets the Windows power plan, the MSI Center performance mode (Extreme / Balanced / Super Battery), fans and the screen refresh rate together. Hotkeys Ctrl+Alt+1..5. |
-| **Cooler Boost** | One-click fan boost (Ctrl+Alt+C), remembered across reboots. |
-| **GPU overclock** | +150 core / +150 VRAM in one click on NVIDIA models, read back from the GPU. |
-| **Battery care** | Adaptive charging with a 60 / 70 / 80 / 90 % charge limit. |
-| **Live sensors** | CPU / GPU temperature, both fans, CPU / GPU / total power, clock, load, RAM (with its clock in MHz), VRAM, commit and page file, and the screen's current refresh rate. Colour-coded gauges. |
-| **Total power** | Measured from the battery when unplugged. On the charger it is an estimate: CPU and GPU watts plus screen brightness, refresh rate, fans (so Cooler Boost shows), keyboard backlight, volume and the rest of the machine. Hover the number to see where the watts go. The per-part figures are typical values, not wall-meter readings. |
-| **Auto-switch** | Optional: switch mode when you plug in or unplug the charger. Otherwise your last mode is remembered and kept. |
-| **Keep my mode** | If Windows, MSI Center or another program switches the power plan or the MSI mode behind your back, the app puts your mode back within a few seconds. If something keeps undoing it, the app backs off and says so. On by default, one tick box to turn it off. |
-| **Cleaner** | Frees RAM / CPU safely (Ctrl+Alt+R), optional auto-clean for Game mode. |
-| **Remembers everything** | Last mode, window size and position, Cooler Boost, charge limit, and your settings. |
-| **Thermal guard** | Turns Cooler Boost on by itself when the CPU or GPU runs hot and off when it cools. In Balanced mode it can also switch off CPU boost until the CPU cools. Never touches CPU boost in Highest Performance or Game. |
-| **Updates** | About, then Check for updates: downloads the new exe, checks it against the published SHA-256 and restarts into it. (Updating from 1.3.0 or older swaps the file but needs one manual start of the exe afterwards; from 1.4.1 on it restarts by itself.) Your settings are kept (and backed up before any format change). |
+| **Cooler Boost** | One-click full fan speed (Ctrl+Alt+C), remembered across reboots. |
+| **GPU overclock** | +150 core / +150 VRAM on NVIDIA models (Ctrl+Alt+O), read back from the GPU. |
+| **Battery charge limit** | Adaptive charging that stops at 60 / 70 / 80 / 90 %. |
+| **Live sensors** | CPU and GPU temperature, both fans, power, clocks, load, RAM, VRAM, commit and page file. Total power is measured on battery and estimated on the charger (hover to see the breakdown). |
+| **Thermal guard** | Turns Cooler Boost on when the CPU or GPU runs hot and off when it cools. |
+| **Auto-switch** | Changes mode when you plug in or unplug the charger. A mode you pick yourself stays until the next plug or unplug. |
+| **Mode picker** | Ctrl+Alt+F7 shows an on-screen bar that steps through the modes. |
+| **Refresh rate** | Follow the mode, leave it unchanged, or pin one rate. External monitors are not touched. |
+| **RAM / CPU cleaner** | Ctrl+Alt+R, optional auto-clean at a threshold, warnings when a program keeps growing in memory, and your own exclusion list. |
+| **Revert** | Ctrl+Alt+0 puts the settings back to how they were before the app changed them. |
+| **Updates** | An Update button appears in the window; the app downloads the installer, checks its SHA-256, installs it and restarts. Settings are kept. |
 | **Other MSI laptops** | **Set up this laptop** learns your model's controller map by watching MSI Center, writing nothing it has not seen MSI change. |
-| **AMD / Intel** | AMD and Intel CPUs and GPUs are supported (load, VRAM, plans). GPU overclock is NVIDIA-only. The AMD paths have not been run on real Ryzen / Radeon hardware yet. |
-
-Close-lid behaviour is never changed: the app copies your current lid action, so working with the lid closed and an external monitor keeps working.
 
 ## Requirements
 
 | Requirement | Needed for |
 |---|---|
-| An MSI laptop | everything hardware-related (Windows plans and the cleaner work anywhere) |
-| **MSI Center** (with the MSI NBFoundation service) | MSI modes, Cooler Boost, fans / temps, charge limit, GPU overclock |
+| Windows 10 or 11 (64-bit) | the app |
+| An MSI laptop | everything hardware related (Windows plans and the cleaner work anywhere) |
+| **MSI Center** (with the MSI NBFoundation service) | MSI modes, Cooler Boost, fans and temperatures, charge limit, GPU overclock |
 | Graphics driver | GPU readout (NVIDIA: `nvidia-smi`; AMD / Intel: Windows GPU counters) |
-| Windows PowerShell 5.1 | included with Windows 10 / 11 |
+
+It works **alongside** MSI Center and uses MSI's driver, so keep MSI Center installed.
+
+**Tested on:** MSI Katana GF66 12UCOK. Other MSI laptops start read-only until you run **Set up this laptop**. AMD and Intel are supported in code; the AMD paths have not been run on real Ryzen or Radeon hardware yet. GPU overclock is NVIDIA only.
+
+## Install
+
+1. Download the Setup file from the [latest release](https://github.com/h21-x/msi-power-control/releases/latest) and run it.
+2. The installer is not code-signed, so SmartScreen may warn ("More info", then "Run anyway"). Verify the download first: `certutil -hashfile <Setup file> SHA256` and compare with `SHA256SUMS.txt` in the same release.
+3. The app needs administrator rights because MSI's driver does. The **Start with Windows** option starts it in the tray without a prompt.
+
+## Questions
+
+**Why does my MSI keyboard light turn on after sleep or hibernation?**
+On the tested laptop, MSI's keyboard light program could crash while Windows woke up, leaving the light on and Fn+F8 dead until a restart. The app restarts it after each wake. Other models may have a different cause.
+
+**Fn+F8 cycles colours instead of switching off. Is that broken?**
+On RGB models the key can step through colours with an "off" step in the cycle. That is the keyboard's normal behaviour.
+
+**Do I need to uninstall MSI Center?**
+No. The app depends on it.
+
+**Is it free?**
+Yes.
 
 ## Safety
 
@@ -59,11 +110,11 @@ This app writes to your laptop's embedded controller through MSI's own driver. I
 
 ## Help and feedback
 
-Open an [issue](https://github.com/h21-x/msi-power-control/issues) for bugs or to share a profile for your laptop model (the setup dialog has a share button that pre-fills one).
+Open an [issue](https://github.com/h21-x/msi-power-control/issues) for bugs, to say whether the fixes work on your model, or to share a laptop profile (the setup dialog has a share button that pre-fills one).
 
 ## Terms
 
 Free to use and to share unmodified. The source code is not published. Provided as is, without warranty.
-**Not affiliated with, endorsed by or sponsored by MSI (Micro-Star International).** MSI, MSI Center and Katana are trademarks of their respective owners and are used only to say which laptops this works with.
+**Not affiliated with, endorsed by or sponsored by MSI (Micro-Star International).** MSI, MSI Center, Mystic Light and Katana are trademarks of their respective owners and are used only to say which laptops and software this works with.
 
 by H21x

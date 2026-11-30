@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MSI Power Control</title>
-<meta name="description" content="Combines Windows and MSI settings for seamless power mode management on MSI laptops.">
+<title>MSI Power Control: free MSI laptop power modes and Fn key fixes</title>
+<meta name="description" content="Free Windows app for MSI laptops: one-click power modes, Cooler Boost, charge limit, sensors, and fixes for keyboard backlight after sleep and dead Fn keys.">
+<link rel="canonical" href="https://h21-x.github.io/msi-power-control/">
+<link rel="icon" href="icon.png">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MSI Power Control">
+<meta property="og:title" content="MSI Power Control: free MSI laptop power modes and Fn key fixes">
+<meta property="og:description" content="Free Windows app for MSI laptops: one-click power modes, Cooler Boost, charge limit, sensors, and fixes for keyboard backlight after sleep and dead Fn keys.">
+<meta property="og:url" content="https://h21-x.github.io/msi-power-control/">
+<meta property="og:image" content="https://h21-x.github.io/msi-power-control/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MSI Power Control", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication", "softwareVersion": "1.6.3", "url": "https://h21-x.github.io/msi-power-control/", "downloadUrl": "https://github.com/h21-x/msi-power-control/releases/latest", "screenshot": "https://h21-x.github.io/msi-power-control/screenshot.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "H21x"}}</script>
 <style>
 :root{--bg:#0d0f14;--card:#151922;--line:#262b36;--fg:#e8eaf0;--mut:#8b90a0;--red:#ff5a4d;--green:#3ecf8e;--blue:#4f8cff;--amber:#f5b84a;--violet:#b06bff}
 *{box-sizing:border-box}
@@ -27,15 +38,23 @@ h2{font-size:1.2rem;margin:40px 0 14px}
 .chip{border:1.5px solid;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:600}
 footer{margin-top:44px;color:var(--mut);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
 footer a{color:var(--blue)}
+h3{font-size:1.02rem;margin:20px 0 4px}
+p,li{max-width:72ch}
+a{color:var(--blue)}
+a.cta{color:#fff}
+code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
 </style>
 </head>
 <body>
 <main>
 <img class="banner" src="banner.png" alt="MSI Power Control">
-<h1>MSI Power Control</h1>
-<p class="lead">A Windows app for MSI laptops that combines Windows and MSI settings to give a seamless experience managing power modes. One click switches the Windows power plan, MSI performance mode, fans and refresh rate together.</p>
+<h1>MSI Power Control: power modes, fan boost and MSI Center fixes</h1>
+<p class="lead">A free Windows 10 / 11 app for MSI laptops. One click switches the Windows power plan, MSI performance mode, fans and screen refresh rate together.</p>
 <a class="cta" href="https://github.com/h21-x/msi-power-control/releases/latest">Download for Windows</a>
-<div class="sub">Single portable .exe, no installer. Windows 10 / 11, MSI Center required.</div>
+<div class="sub">Installer, about 33 MB. MSI Center required. Tested on the MSI Katana GF66 12UCOK.</div>
 
 <h2>Five one-click modes</h2>
 <div class="chips">
@@ -45,22 +64,40 @@ footer a{color:var(--blue)}
 <span class="chip" style="color:var(--green)">Quiet</span>
 <span class="chip" style="color:var(--amber)">Power Saving</span>
 </div>
-<img class="shot" src="screenshot.png" alt="MSI Power Control main window">
+<img class="shot" src="screenshot.png" width="1306" height="951" alt="MSI Power Control main window: power modes, Cooler Boost, GPU overclock, charge limit and live sensors">
 
-<h2>What you get</h2>
+<h2>Power plans</h2>
+<div class="scroll"><table>
+<tr><th>Mode</th><th>Windows plan</th><th>MSI mode</th><th>What changes</th></tr>
+<tr><td>Highest Performance</td><td>Max Performance</td><td>Extreme</td><td>CPU at 100%, aggressive turbo, no core parking, highest refresh rate</td></tr>
+<tr><td>Game</td><td>Max Performance</td><td>Extreme</td><td>Adds Cooler Boost and a +150 / +150 GPU overclock (NVIDIA)</td></tr>
+<tr><td>Balanced</td><td>Windows Balanced</td><td>Balanced</td><td>Standard Windows behaviour, highest refresh rate</td></tr>
+<tr><td>Quiet</td><td>Quiet</td><td>Balanced</td><td>CPU capped at 70% (60% on battery), turbo off, passive cooling</td></tr>
+<tr><td>Power Saving</td><td>Power Saver</td><td>Super Battery</td><td>CPU capped at 50% (40% on battery), most cores parked, dimmed screen</td></tr>
+</table></div>
+
+<h2>Bonus: MSI Center problems it deals with</h2>
 <div class="grid">
-<div class="card"><b>Cooler Boost and GPU overclock</b><span>One-click fan boost and a +150 core / +150 VRAM overclock on NVIDIA models, read back from the GPU.</span></div>
-<div class="card"><b>Battery care</b><span>Adaptive charging with a 60 / 70 / 80 / 90 % charge limit.</span></div>
-<div class="card"><b>Live sensors</b><span>Temperatures, fans, power, clocks, load, RAM and VRAM on colour-coded gauges.</span></div>
-<div class="card"><b>Smart cleaner</b><span>Frees RAM and CPU safely, with an optional auto-clean that triggers at a threshold you choose.</span></div>
-<div class="card"><b>Auto-switch</b><span>Optionally changes mode when you plug in or unplug the charger.</span></div>
-<div class="card"><b>Other MSI laptops</b><span>A built-in learner maps your model by watching MSI Center. Verified on the Katana GF66 12UCOK.</span></div>
+<div class="card"><b>Keyboard backlight on after sleep or hibernate</b><span>Restores the level from before the sleep and restarts MSI's keyboard light program. <a href="msi-keyboard-backlight-after-sleep-fix.html">Details</a></span></div>
+<div class="card"><b>Fn+F8 or other Fn keys not working</b><span>Keeps the backlight key services running, and Fix Fn keys restarts MSI's hotkey services without a reboot.</span></div>
+<div class="card"><b>Mute light out of step</b><span>Fix Fn keys resyncs it.</span></div>
+<div class="card"><b>Power mode changes by itself</b><span>Keep my mode puts your Windows plan and MSI mode back.</span></div>
+</div>
+
+<h2>Also included</h2>
+<div class="grid">
+<div class="card"><b>Cooler Boost and GPU overclock</b><span>One-click fan boost and a +150 core / +150 VRAM overclock on NVIDIA models.</span></div>
+<div class="card"><b>Battery charge limit</b><span>Adaptive charging at 60 / 70 / 80 / 90%.</span></div>
+<div class="card"><b>Live sensors</b><span>Temperatures, fans, power, clocks, load, RAM and VRAM.</span></div>
+<div class="card"><b>RAM / CPU cleaner</b><span>Optional auto-clean, memory growth warnings and your own exclusions.</span></div>
+<div class="card"><b>Auto-switch and thermal guard</b><span>Change mode with the charger; boost the fans when the laptop runs hot.</span></div>
+<div class="card"><b>Other MSI laptops</b><span>A built-in learner maps your model by watching MSI Center. Unknown models start read-only.</span></div>
 </div>
 
 <footer>
 by H21x. Free to use and to share unmodified; the source code is not published; provided as is, without warranty.
-Not affiliated with, endorsed by or sponsored by MSI (Micro-Star International). MSI, MSI Center and Katana are trademarks of their respective owners.
-<br><a href="https://github.com/h21-x/msi-power-control">GitHub</a> &middot; <a href="https://github.com/h21-x/msi-power-control/issues">Report an issue</a>
+Not affiliated with, endorsed by or sponsored by MSI (Micro-Star International). MSI, MSI Center, Mystic Light and Katana are trademarks of their respective owners.
+<br><a href="./">Home</a> &middot; <a href="msi-keyboard-backlight-after-sleep-fix.html">MSI keyboard backlight and Fn key fix</a> &middot; <a href="https://github.com/h21-x/msi-power-control">GitHub</a> &middot; <a href="https://github.com/h21-x/msi-power-control/issues">Report an issue</a>
 </footer>
 </main>
 </body>
