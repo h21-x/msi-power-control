@@ -24,12 +24,28 @@ Under **Assets**, get `MSIPowerControl-Setup-<version>.exe` (about 33 MB). No Py
 
 **About the wake fix:** on the test laptop, MSI's own Mystic Light log showed `LEDKeeper2` throwing `PBT_APMRESUMEAUTOMATIC ex: ThreadStateException: Thread has not been started` on bad wake-ups. Restarting that program brings the light and key back. The automatic repair after wake is new (since 1.6.1) and has not yet been confirmed across enough real sleep cycles: please [report whether it works on your model](https://github.com/h21-x/msi-power-control/issues). All of these were developed on the Katana GF66 12UCOK only.
 
+## Smart fans, games and battery (1.7.0)
+
+| Feature | What it does |
+|---|---|
+| **Smart fan control** | Shapes MSI's own fan curve to what the PC is doing: quieter when idle, earlier cooling under load and in games. MSI's temperature steps are kept, the two hottest speeds are never below MSI's, and switching it off (or quitting) hands the fans back. Only on controller firmware whose tables were checked (Katana GF66, 1584IMS1). |
+| **Quiet hours** | Keeps the fans low between times you choose, unless the PC gets hot. |
+| **Game profiles** | On the charger, a game switches to the mode you give it and your earlier mode returns when it closes. |
+| **After-game summary** | Peak temperatures, average power, fan speed and time spent near the heat limit. |
+| **Adaptive Charging status** | The button fills to your battery level, marks your limit and says what the battery is doing. |
+| **Charge to 100% once** | For a trip; your limit comes back by itself. |
+| **Battery health and drain** | Capacity against the original over time, and which programs are using the CPU or keeping the NVIDIA GPU awake. |
+| **Low battery switch** | Moves to Power Saving at the level you choose. |
+| **Last hour** | Tap any gauge for its graph. |
+| **Why is it slow?** | Says when heat, the battery or the mode is holding the processor back. |
+| **Fan and dust check** | Suggests cleaning when the same load runs hotter than it used to. |
+
 ## Five one-click power modes
 
 | Mode | Windows power plan | MSI mode | Also |
 |---|---|---|---|
 | **Highest Performance** (Ctrl+Alt+1) | MSI Power Control Max Performance | Extreme | Highest screen refresh rate |
-| **Game** (Ctrl+Alt+2) | MSI Power Control Max Performance | Extreme | Cooler Master, GPU overclock +150 core / +150 VRAM, optional clean |
+| **Game** (Ctrl+Alt+2) | MSI Power Control Max Performance | Extreme | GPU overclock +150 core / +150 VRAM, smart fans, optional clean |
 | **Balanced** (Ctrl+Alt+3) | Windows Balanced | Balanced | Highest screen refresh rate |
 | **Quiet** (Ctrl+Alt+4) | MSI Power Control Quiet | Balanced | Low screen refresh rate |
 | **Power Saving** (Ctrl+Alt+5) | MSI Power Control Power Saver | Super Battery | Low screen refresh rate, Battery Saver |
