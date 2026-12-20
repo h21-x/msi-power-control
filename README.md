@@ -2,7 +2,7 @@
 
 ![MSI Power Control](docs/banner.png)
 
-A free Windows 10 / 11 app for **MSI laptops**. One click switches the **Windows power plan, MSI performance mode, fans and screen refresh rate** together, with Cooler Boost, GPU overclock, battery charge limit and live sensors in the same window.
+A free Windows 10 / 11 app for **MSI laptops**. One click switches the **Windows power plan, MSI performance mode, fans and screen refresh rate** together, with Cooler Master, GPU overclock, battery charge limit and live sensors in the same window.
 
 **Bonus:** it also deals with common MSI Center annoyances: the **keyboard backlight turning on by itself after sleep or hibernate**, **Fn+F8 and other Fn keys not working**, and power modes changing on their own.
 
@@ -10,7 +10,7 @@ A free Windows 10 / 11 app for **MSI laptops**. One click switches the **Windows
 
 Under **Assets**, get `MSIPowerControl-Setup-<version>.exe` (about 33 MB). No Python or .NET needed. [Web page](https://h21-x.github.io/msi-power-control/) | [Keyboard backlight and Fn key fix guide](https://h21-x.github.io/msi-power-control/msi-keyboard-backlight-after-sleep-fix.html)
 
-![MSI Power Control main window: five power modes, Cooler Boost, GPU overclock, charge limit and live sensor gauges](docs/screenshot.png)
+![MSI Power Control main window: five power modes, Cooler Master, GPU overclock, charge limit and live sensor gauges](docs/screenshot.png)
 
 ## Bonus: fixes for MSI keyboard backlight, Fn key and MSI Center problems
 
@@ -29,7 +29,7 @@ Under **Assets**, get `MSIPowerControl-Setup-<version>.exe` (about 33 MB). No Py
 | Mode | Windows power plan | MSI mode | Also |
 |---|---|---|---|
 | **Highest Performance** (Ctrl+Alt+1) | MSI Power Control Max Performance | Extreme | Highest screen refresh rate |
-| **Game** (Ctrl+Alt+2) | MSI Power Control Max Performance | Extreme | Cooler Boost, GPU overclock +150 core / +150 VRAM, optional clean |
+| **Game** (Ctrl+Alt+2) | MSI Power Control Max Performance | Extreme | Cooler Master, GPU overclock +150 core / +150 VRAM, optional clean |
 | **Balanced** (Ctrl+Alt+3) | Windows Balanced | Balanced | Highest screen refresh rate |
 | **Quiet** (Ctrl+Alt+4) | MSI Power Control Quiet | Balanced | Low screen refresh rate |
 | **Power Saving** (Ctrl+Alt+5) | MSI Power Control Power Saver | Super Battery | Low screen refresh rate, Battery Saver |
@@ -58,14 +58,15 @@ The app creates its own plans from standard Windows ones and leaves your existin
 
 | | |
 |---|---|
-| **Cooler Boost** | One-click full fan speed (Ctrl+Alt+C), remembered across reboots. |
+| **Cooler Master** | One-click full fan speed (Ctrl+Alt+C), remembered across reboots. |
 | **GPU overclock** | +150 core / +150 VRAM on NVIDIA models (Ctrl+Alt+O), read back from the GPU. |
 | **Battery charge limit** | Adaptive charging that stops at 60 / 70 / 80 / 90 %. |
 | **Live sensors** | CPU and GPU temperature, both fans, power, clocks, load, RAM, VRAM, commit and page file. Total power is measured on battery and estimated on the charger (hover to see the breakdown). |
-| **Thermal guard** | Turns Cooler Boost on when the CPU or GPU runs hot and off when it cools. |
+| **Thermal guard** | Turns Cooler Master on when the CPU or GPU runs hot and off when it cools. |
+| **Stay awake with lid closed** | Closing the lid does not put the laptop to sleep, with a separate choice for Power Saving. |
 | **Auto-switch** | Changes mode when you plug in or unplug the charger. A mode you pick yourself stays until the next plug or unplug. |
 | **Mode picker** | Hold Ctrl+Alt and tap F7: an on-screen bar steps through the modes, and the one you stop on is applied when you let go. MSI keyboards that send their own code for that key (GF66) are handled too. |
-| **Quick response** | Sensors refresh about twice a second while the window is open, and Cooler Boost switched from the keyboard shows almost at once. |
+| **Quick response** | Sensors refresh about twice a second while the window is open, and Cooler Master switched from the keyboard shows almost at once. |
 | **Refresh rate** | Follow the mode, leave it unchanged, or pin one rate. External monitors are not touched. |
 | **RAM / CPU cleaner** | Ctrl+Alt+R, optional auto-clean at a threshold, warnings when a program keeps growing in memory, and your own exclusion list. |
 | **Revert** | Ctrl+Alt+0 puts the settings back to how they were before the app changed them. |
@@ -78,7 +79,7 @@ The app creates its own plans from standard Windows ones and leaves your existin
 |---|---|
 | Windows 10 or 11 (64-bit) | the app |
 | An MSI laptop | everything hardware related (Windows plans and the cleaner work anywhere) |
-| **MSI Center** (with the MSI NBFoundation service) | MSI modes, Cooler Boost, fans and temperatures, charge limit, GPU overclock |
+| **MSI Center** (with the MSI NBFoundation service) | MSI modes, Cooler Master, fans and temperatures, charge limit, GPU overclock |
 | Graphics driver | GPU readout (NVIDIA: `nvidia-smi`; AMD / Intel: Windows GPU counters) |
 
 It works **alongside** MSI Center and uses MSI's driver, so keep MSI Center installed.
